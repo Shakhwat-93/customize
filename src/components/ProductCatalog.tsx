@@ -26,7 +26,7 @@ export default function ProductCatalog({
       : PRODUCTS.filter((p) => p.category === activeCategory);
 
   return (
-    <section id="products" className="w-full py-20 px-6 bg-[#F8FAFC]">
+    <section id="products" className="w-full py-14 sm:py-20 px-4 sm:px-6 bg-[#F8FAFC]">
       <div className="max-w-7xl mx-auto">
         {/* Header Row */}
         <motion.div
@@ -34,28 +34,28 @@ export default function ProductCatalog({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-          className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12"
+          className="flex flex-col md:flex-row md:items-end justify-between gap-5 sm:gap-6 mb-9 sm:mb-12"
         >
           <div>
             <div className="flex items-center gap-2 text-[11px] font-bold tracking-[0.14em] uppercase text-slate-500 mb-3">
               <span className="w-1.5 h-1.5 rounded-full bg-brand-sky" />
               <span>Custom Product Catalog</span>
             </div>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-medium tracking-[-0.03em] text-brand-obsidian">
+            <h2 className="text-[28px] leading-[1.15] sm:text-4xl md:text-5xl font-medium tracking-[-0.03em] text-brand-obsidian">
               Ready for your logo.
               <br />
               <span className="text-slate-400">Built for bulk pricing.</span>
             </h2>
           </div>
 
-          {/* Filter Pills */}
-          <div className="flex flex-wrap items-center gap-2 bg-white p-1.5 rounded-full border border-slate-200/80 shadow-sm w-fit">
+          {/* Filter Pills — scrollable strip on small phones */}
+          <div className="flex items-center gap-1.5 sm:gap-2 bg-white p-1.5 rounded-full border border-slate-200/80 shadow-sm max-w-full overflow-x-auto no-scrollbar">
             {CATEGORIES.map((cat) => (
               <button
                 key={cat}
                 type="button"
                 onClick={() => setActiveCategory(cat)}
-                className={`px-5 py-2 rounded-full text-xs font-bold tracking-wide transition-all ${
+                className={`px-4 sm:px-5 py-2 rounded-full text-xs font-bold tracking-wide transition-all whitespace-nowrap shrink-0 ${
                   activeCategory === cat
                     ? "bg-brand-obsidian text-brand-lime shadow-sm"
                     : "text-slate-600 hover:text-brand-obsidian"
@@ -68,7 +68,7 @@ export default function ProductCatalog({
         </motion.div>
 
         {/* 3x3 Product Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
           {filtered.map((product, index) => {
             const bestPrice =
               product.pricingTiers[product.pricingTiers.length - 1].unitPrice;
@@ -119,7 +119,7 @@ export default function ProductCatalog({
                 </Link>
 
                 {/* Card Body */}
-                <div className="p-6 flex flex-col flex-1 justify-between">
+                <div className="p-5 sm:p-6 flex flex-col flex-1 justify-between">
                   <div>
                     <div className="flex items-start justify-between gap-3">
                       <Link
@@ -160,28 +160,28 @@ export default function ProductCatalog({
                   </div>
 
                   {/* Card Actions */}
-                  <div className="mt-6 flex items-center gap-2">
+                  <div className="mt-5 sm:mt-6 flex items-center gap-2">
                     <button
                       type="button"
                       onClick={() => onSelectProduct(product)}
-                      className="flex-1 py-2.5 px-3.5 rounded-full bg-brand-mist hover:bg-slate-200 text-brand-obsidian text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-colors"
+                      className="flex-1 min-h-[42px] py-2.5 px-3 rounded-full bg-brand-mist hover:bg-slate-200 text-brand-obsidian text-[11px] sm:text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap"
                     >
-                      <Layers className="w-3.5 h-3.5" />
+                      <Layers className="w-3.5 h-3.5 shrink-0" />
                       <span>Bulk Tiers</span>
                     </button>
                     <Link
                       href={`/products/${product.slug}`}
-                      className="flex-1 py-2.5 px-3.5 rounded-full bg-brand-obsidian hover:bg-brand-azure text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-colors"
+                      className="flex-1 min-h-[42px] py-2.5 px-3 rounded-full bg-brand-obsidian hover:bg-brand-azure text-white text-[11px] sm:text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap"
                     >
                       <span>Customize</span>
-                      <ArrowUpRight className="w-3.5 h-3.5 text-brand-lime" />
+                      <ArrowUpRight className="w-3.5 h-3.5 text-brand-lime shrink-0" />
                     </Link>
                     <button
                       type="button"
                       onClick={() => onOpenQuote(product.name)}
                       title={`Quick quote for ${product.name}`}
                       aria-label={`Quick quote for ${product.name}`}
-                      className="w-9 h-9 rounded-full bg-brand-lime hover:bg-brand-lime-hover text-brand-obsidian flex items-center justify-center shrink-0 transition-colors"
+                      className="w-10 h-10 rounded-full bg-brand-lime hover:bg-brand-lime-hover text-brand-obsidian flex items-center justify-center shrink-0 transition-colors"
                     >
                       <ArrowUpRight className="w-4 h-4" />
                     </button>

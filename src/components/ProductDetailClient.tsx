@@ -78,11 +78,18 @@ export default function ProductDetailClient({
     <div className="min-h-screen bg-white">
       {/* Sticky Minimal Top Bar */}
       <header className="sticky top-0 z-40 w-full bg-white/90 backdrop-blur-xl border-b border-slate-200/80">
-        <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-4 min-w-0">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-4">
+          <div className="flex items-center gap-2.5 sm:gap-4 min-w-0">
+            <Link
+              href="/#products"
+              aria-label="Back to catalog"
+              className="sm:hidden w-8 h-8 rounded-full bg-brand-mist text-brand-obsidian flex items-center justify-center shrink-0"
+            >
+              <ArrowLeft className="w-4 h-4" />
+            </Link>
             <Link
               href="/"
-              className="flex items-center gap-2.5 group shrink-0"
+              className="flex items-center gap-2 sm:gap-2.5 group shrink-0"
             >
               <div className="w-8 h-8 rounded-xl bg-brand-obsidian flex items-center justify-center shadow-sm transition-transform group-hover:scale-105">
                 <svg
@@ -110,7 +117,7 @@ export default function ProductDetailClient({
                   <circle cx="12" cy="14.5" r="2.2" fill="#D8FF5E" />
                 </svg>
               </div>
-              <span className="font-bold text-base tracking-tight text-brand-obsidian">
+              <span className="font-bold text-sm sm:text-base tracking-tight text-brand-obsidian">
                 Canvas Bag
               </span>
             </Link>
@@ -126,7 +133,7 @@ export default function ProductDetailClient({
             </Link>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             <span className="hidden md:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-mist text-xs font-semibold text-brand-obsidian">
               <Tag className="w-3.5 h-3.5 text-brand-sky" />
               {product.shortName} · From $
@@ -137,16 +144,16 @@ export default function ProductDetailClient({
             <button
               type="button"
               onClick={scrollToQuote}
-              className="px-4 py-2 rounded-full bg-brand-lime hover:bg-brand-lime-hover text-brand-obsidian text-[11px] font-bold tracking-[0.07em] uppercase transition-all shadow-sm active:scale-[0.98]"
+              className="px-3.5 sm:px-4 py-2 rounded-full bg-brand-lime hover:bg-brand-lime-hover text-brand-obsidian text-[10.5px] sm:text-[11px] font-bold tracking-[0.06em] uppercase transition-all shadow-sm active:scale-[0.98] whitespace-nowrap"
             >
-              Request Bulk Quote
+              Bulk Quote
             </button>
           </div>
         </div>
       </header>
 
       {/* Main Product Configurator & Live Logo Mockup */}
-      <main className="max-w-7xl mx-auto px-6 pt-8 pb-16">
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 pt-5 sm:pt-8 pb-12 sm:pb-16">
         {/* Breadcrumb */}
         <nav
           aria-label="Breadcrumb"
@@ -258,9 +265,9 @@ export default function ProductDetailClient({
             </div>
 
             {/* Bulk Pricing Tier Calculator */}
-            <div className="rounded-3xl bg-white border border-slate-200 p-6 shadow-sm space-y-5">
-              <div className="flex items-center justify-between gap-2">
-                <h2 className="text-sm font-bold uppercase tracking-wider text-brand-obsidian">
+            <div className="rounded-2xl sm:rounded-3xl bg-white border border-slate-200 p-4 sm:p-6 shadow-sm space-y-5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h2 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-brand-obsidian">
                   Bulk Volume Pricing Tiers
                 </h2>
                 {savingsPct > 0 && (
@@ -270,7 +277,7 @@ export default function ProductDetailClient({
                 )}
               </div>
 
-              <div className="grid grid-cols-3 gap-3">
+              <div className="grid grid-cols-3 gap-2 sm:gap-3">
                 {product.pricingTiers.map((tier) => {
                   const isSelected = activeTier.label === tier.label;
                   return (
@@ -278,21 +285,20 @@ export default function ProductDetailClient({
                       key={tier.label}
                       type="button"
                       onClick={() => setQuantity(tier.minQty)}
-                      className={`rounded-2xl p-3.5 text-left border transition-all ${
+                      className={`rounded-2xl p-2.5 sm:p-3.5 text-left border transition-all ${
                         isSelected
                           ? "bg-brand-lime border-brand-obsidian/20 shadow-sm"
                           : "bg-slate-50 border-slate-200/80 hover:border-slate-300"
                       }`}
                     >
-                      <p className="text-[10px] font-bold uppercase tracking-wider text-brand-obsidian/70">
+                      <p className="text-[9.5px] sm:text-[10px] font-bold uppercase tracking-wider text-brand-obsidian/70 truncate">
                         {tier.label}
                       </p>
-                      <p className="text-xl font-bold text-brand-obsidian mt-1">
+                      <p className="text-base sm:text-xl font-bold text-brand-obsidian mt-1 whitespace-nowrap">
                         ${tier.unitPrice.toFixed(2)}
                       </p>
-                      <p className="text-[11px] text-brand-obsidian/70 mt-0.5">
-                        {tier.minQty.toLocaleString()}–
-                        {tier.maxQty.toLocaleString()}
+                      <p className="text-[10px] sm:text-[11px] text-brand-obsidian/70 mt-0.5 whitespace-nowrap">
+                        {tier.minQty.toLocaleString()}+ pcs
                       </p>
                     </button>
                   );
@@ -300,8 +306,8 @@ export default function ProductDetailClient({
               </div>
 
               {/* Quantity Slider & Numeric Input */}
-              <div className="p-4 rounded-2xl bg-[#F8FAFC] border border-slate-200/80">
-                <div className="flex items-center justify-between gap-4 mb-3">
+              <div className="p-3.5 sm:p-4 rounded-2xl bg-[#F8FAFC] border border-slate-200/80">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4 mb-3">
                   <label
                     htmlFor="detail-qty-input"
                     className="text-xs font-bold uppercase tracking-wider text-slate-500"
@@ -322,7 +328,7 @@ export default function ProductDetailClient({
                         );
                       }
                     }}
-                    className="w-32 px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-sm font-bold text-right text-brand-obsidian focus:outline-none focus:ring-2 focus:ring-brand-sky"
+                    className="w-full sm:w-32 px-3 py-2 sm:py-1.5 rounded-xl border border-slate-300 bg-white text-base sm:text-sm font-bold text-left sm:text-right text-brand-obsidian focus:outline-none focus:ring-2 focus:ring-brand-sky"
                   />
                 </div>
 

@@ -158,21 +158,21 @@ export default function QuoteSection({
   };
 
   return (
-    <section id="quote" className="w-full px-3 sm:px-5 pb-8 pt-6">
+    <section id="quote" className="w-full px-2.5 sm:px-5 pb-6 sm:pb-8 pt-4 sm:pt-6">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.15 }}
         transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-        className="max-w-[1440px] mx-auto rounded-[28px] md:rounded-[36px] bg-gradient-to-br from-[#0A6BB8] via-[#107ED2] to-[#064E8A] p-8 md:p-16 text-white shadow-2xl overflow-hidden relative"
+        className="max-w-[1440px] mx-auto rounded-[22px] sm:rounded-[28px] md:rounded-[36px] bg-gradient-to-br from-[#0A6BB8] via-[#107ED2] to-[#064E8A] p-5 sm:p-8 md:p-16 text-white shadow-2xl overflow-hidden relative"
       >
-        <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-10">
+        <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 items-center relative z-10">
           {/* Left Copy */}
           <div className="lg:col-span-5">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm text-[11px] font-bold uppercase tracking-wider text-brand-lime mb-6">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm text-[11px] font-bold uppercase tracking-wider text-brand-lime mb-4 sm:mb-6">
               <span>Bulk RFQ · Fast Response</span>
             </div>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-medium tracking-[-0.03em] leading-[1.1]">
+            <h2 className="text-[28px] sm:text-4xl md:text-5xl font-medium tracking-[-0.03em] leading-[1.12]">
               Ready to brand your next bulk order?
             </h2>
             <p className="mt-5 text-sm sm:text-base text-white/85 leading-relaxed">
@@ -216,7 +216,7 @@ export default function QuoteSection({
           </div>
 
           {/* Right Form Card */}
-          <div className="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 text-brand-obsidian shadow-xl">
+          <div className="lg:col-span-7 bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-8 text-brand-obsidian shadow-xl">
             {submittedRef ? (
               <div className="py-10 text-center">
                 <div className="w-14 h-14 rounded-full bg-brand-lime flex items-center justify-center mx-auto mb-4">
@@ -269,7 +269,7 @@ export default function QuoteSection({
                         errors.fullName ? "rfq-name-error" : undefined
                       }
                       placeholder="Alex Mercer"
-                      className={`w-full px-4 py-3 rounded-xl bg-slate-50 border text-sm focus:outline-none focus:ring-2 focus:ring-brand-sky ${
+                      className={`w-full px-4 py-3 rounded-xl bg-slate-50 border text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-brand-sky ${
                         errors.fullName
                           ? "border-red-400 bg-red-50/40"
                           : "border-slate-200"
@@ -307,7 +307,7 @@ export default function QuoteSection({
                         errors.email ? "rfq-email-error" : undefined
                       }
                       placeholder="alex@company.com"
-                      className={`w-full px-4 py-3 rounded-xl bg-slate-50 border text-sm focus:outline-none focus:ring-2 focus:ring-brand-sky ${
+                      className={`w-full px-4 py-3 rounded-xl bg-slate-50 border text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-brand-sky ${
                         errors.email
                           ? "border-red-400 bg-red-50/40"
                           : "border-slate-200"
@@ -338,7 +338,7 @@ export default function QuoteSection({
                     value={company}
                     onChange={(e) => setCompany(e.target.value)}
                     placeholder="Northline Hospitality Group"
-                    className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-sky"
+                    className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-brand-sky"
                   />
                 </div>
 
@@ -357,7 +357,7 @@ export default function QuoteSection({
                         setSelectedProduct(e.target.value);
                         setErrors((p) => ({ ...p, quantity: undefined }));
                       }}
-                      className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-sky"
+                      className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-brand-sky"
                     >
                       {PRODUCTS.map((p) => (
                         <option key={p.id} value={p.name}>
@@ -389,7 +389,7 @@ export default function QuoteSection({
                       aria-describedby={
                         errors.quantity ? "rfq-qty-error" : undefined
                       }
-                      className={`w-full px-4 py-3 rounded-xl bg-slate-50 border text-sm focus:outline-none focus:ring-2 focus:ring-brand-sky ${
+                      className={`w-full px-4 py-3 rounded-xl bg-slate-50 border text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-brand-sky ${
                         errors.quantity
                           ? "border-red-400 bg-red-50/40"
                           : "border-slate-200"
@@ -420,7 +420,7 @@ export default function QuoteSection({
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
                     placeholder="Colorways, logo placement (front/back/sleeve), embroidery or screen print, packaging needs..."
-                    className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-sky resize-none"
+                    className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-brand-sky resize-none"
                   />
                 </div>
 
@@ -477,7 +477,7 @@ export default function QuoteSection({
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full py-3.5 px-6 rounded-full bg-brand-lime hover:bg-brand-lime-hover disabled:opacity-65 text-brand-obsidian text-xs font-bold uppercase tracking-[0.08em] inline-flex items-center justify-center gap-2 transition-all shadow-md active:scale-[0.99]"
+                  className="w-full min-h-[48px] py-3.5 px-6 rounded-full bg-brand-lime hover:bg-brand-lime-hover disabled:opacity-65 text-brand-obsidian text-xs font-bold uppercase tracking-[0.08em] inline-flex items-center justify-center gap-2 transition-all shadow-md active:scale-[0.99]"
                 >
                   <span>
                     {isSubmitting

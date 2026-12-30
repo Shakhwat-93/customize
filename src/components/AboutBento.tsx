@@ -7,7 +7,7 @@ import { motion } from "framer-motion";
 
 export default function AboutBento() {
   return (
-    <section id="about" className="w-full py-20 md:py-28 px-6 bg-white">
+    <section id="about" className="w-full py-14 sm:py-20 md:py-28 px-4 sm:px-6 bg-white">
       <div className="max-w-6xl mx-auto">
         {/* Eyebrow */}
         <div className="flex items-center justify-center gap-2 text-[11px] font-bold tracking-[0.14em] uppercase text-slate-500 mb-6">
@@ -21,32 +21,32 @@ export default function AboutBento() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.55 }}
-          className="text-center text-3xl sm:text-4xl md:text-[50px] font-medium tracking-[-0.03em] leading-[1.18] text-brand-obsidian max-w-4xl mx-auto"
+          className="text-center text-[26px] sm:text-4xl md:text-[50px] font-medium tracking-[-0.03em] leading-[1.22] sm:leading-[1.18] text-brand-obsidian max-w-4xl mx-auto"
         >
           A bulk manufacturing partner
-          <br />
+          <br className="hidden sm:block" />{" "}
           dedicated to building{" "}
-          <span className="inline-flex align-middle items-center justify-center w-9 h-9 md:w-11 md:h-11 rounded-full bg-[#38BDF8]/20 text-brand-sky mx-1">
-            <Palette className="w-5 h-5 md:w-6 md:h-6" />
+          <span className="inline-flex align-middle items-center justify-center w-7 h-7 sm:w-9 sm:h-9 md:w-11 md:h-11 rounded-full bg-[#38BDF8]/20 text-brand-sky mx-0.5 sm:mx-1">
+            <Palette className="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6" />
           </span>{" "}
           sharper
-          <br />
+          <br className="hidden sm:block" />{" "}
           <span className="text-slate-400">and</span>{" "}
-          <span className="inline-flex align-middle items-center justify-center w-9 h-9 md:w-11 md:h-11 rounded-full bg-brand-lime text-brand-obsidian mx-1">
-            <Lightbulb className="w-5 h-5 md:w-6 md:h-6" />
+          <span className="inline-flex align-middle items-center justify-center w-7 h-7 sm:w-9 sm:h-9 md:w-11 md:h-11 rounded-full bg-brand-lime text-brand-obsidian mx-0.5 sm:mx-1">
+            <Lightbulb className="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6" />
           </span>{" "}
           <span className="text-slate-400">stronger custom brands</span>
         </motion.h2>
 
         {/* 3-Column Bento Grid matching reference layout */}
-        <div className="mt-14 grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div className="mt-10 sm:mt-14 grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
           {/* Card 1: Editorial Blue Portrait Card with Floating White Stat Box */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="relative rounded-3xl overflow-hidden min-h-[370px] bg-brand-sky p-5 flex flex-col justify-between group"
+            className="relative rounded-3xl overflow-hidden min-h-[320px] sm:min-h-[370px] bg-brand-sky p-4 sm:p-5 flex flex-col justify-between group"
           >
             <Image
               src="/images/about-founder-card.jpg"
@@ -83,18 +83,18 @@ export default function AboutBento() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.08 }}
-            className="rounded-3xl bg-brand-mist p-7 flex flex-col justify-between min-h-[370px]"
+            className="rounded-3xl bg-brand-mist p-6 sm:p-7 flex flex-col justify-between min-h-[290px] sm:min-h-[370px]"
           >
             <div>
               <p className="text-xs font-medium text-slate-500">
                 Quality-checked before dispatch
               </p>
-              <p className="text-5xl font-semibold tracking-tight text-brand-obsidian mt-3">
+              <p className="text-4xl sm:text-5xl font-semibold tracking-tight text-brand-obsidian mt-2.5 sm:mt-3">
                 100%
               </p>
             </div>
 
-            <div className="mt-12">
+            <div className="mt-8 sm:mt-12">
               <div className="flex items-center -space-x-2 mb-4">
                 {["NB", "BH", "VE", "KC"].map((initials, idx) => (
                   <div
@@ -126,14 +126,14 @@ export default function AboutBento() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.16 }}
-            className="flex flex-col gap-5 min-h-[370px]"
+            className="flex flex-col gap-4 sm:gap-5 min-h-[290px] sm:min-h-[370px]"
           >
-            <div className="flex-1 rounded-3xl bg-brand-lime p-7 flex flex-col justify-between">
+            <div className="flex-1 rounded-3xl bg-brand-lime p-6 sm:p-7 flex flex-col justify-between gap-6">
               <div>
                 <p className="text-xs font-semibold text-brand-obsidian/70">
                   Units Produced Annually
                 </p>
-                <p className="text-5xl font-semibold tracking-tight text-brand-obsidian mt-3">
+                <p className="text-4xl sm:text-5xl font-semibold tracking-tight text-brand-obsidian mt-2.5 sm:mt-3">
                   520k+
                 </p>
               </div>
@@ -143,7 +143,7 @@ export default function AboutBento() {
               </p>
             </div>
 
-            <div className="rounded-3xl bg-brand-obsidian px-7 py-6 flex items-center justify-between text-white">
+            <div className="rounded-3xl bg-brand-obsidian px-5 sm:px-7 py-5 sm:py-6 flex items-center justify-between gap-3 text-white">
               <div>
                 <p className="text-xs text-white/60 font-medium">
                   Flexible Bulk Range
@@ -152,7 +152,9 @@ export default function AboutBento() {
                   Min to Max Qty
                 </p>
               </div>
-              <p className="text-3xl font-semibold tracking-tight">50–100k</p>
+              <p className="text-2xl sm:text-3xl font-semibold tracking-tight whitespace-nowrap">
+                50–100k
+              </p>
             </div>
           </motion.div>
         </div>

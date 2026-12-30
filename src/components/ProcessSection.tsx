@@ -37,26 +37,26 @@ const STEPS = [
 
 export default function ProcessSection() {
   return (
-    <section id="process" className="w-full py-20 px-6 bg-white">
+    <section id="process" className="w-full py-14 sm:py-20 px-4 sm:px-6 bg-white">
       <div className="max-w-7xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-          className="text-center max-w-2xl mx-auto mb-14"
+          className="text-center max-w-2xl mx-auto mb-10 sm:mb-14"
         >
-          <div className="inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.14em] uppercase text-slate-500 mb-4">
+          <div className="inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.14em] uppercase text-slate-500 mb-3 sm:mb-4">
             <span className="w-1.5 h-1.5 rounded-full bg-brand-obsidian" />
             <span>How Bulk Ordering Works</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-medium tracking-[-0.03em] text-brand-obsidian">
+          <h2 className="text-[28px] leading-[1.15] sm:text-4xl md:text-5xl font-medium tracking-[-0.03em] text-brand-obsidian">
             From raw concept to{" "}
             <span className="text-brand-sky">retail-ready bulk.</span>
           </h2>
         </motion.div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
           {STEPS.map((step, idx) => {
             const Icon = step.icon;
             return (
@@ -70,9 +70,9 @@ export default function ProcessSection() {
                   delay: idx * 0.06,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className="rounded-3xl bg-[#F8FAFC] border border-slate-200/70 p-7 flex flex-col justify-between hover:border-brand-sky/40 hover:-translate-y-0.5 transition-all"
+                className="rounded-3xl bg-[#F8FAFC] border border-slate-200/70 p-5 sm:p-7 flex flex-col justify-between hover:border-brand-sky/40 hover:-translate-y-0.5 transition-all"
               >
-                <div className="flex items-center justify-between mb-10">
+                <div className="flex items-center justify-between mb-6 sm:mb-10">
                   <span
                     className={`w-11 h-11 rounded-2xl flex items-center justify-center ${step.accent}`}
                   >

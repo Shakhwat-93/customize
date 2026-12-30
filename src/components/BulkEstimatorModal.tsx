@@ -59,19 +59,19 @@ export default function BulkEstimatorModal({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-brand-obsidian/65 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-brand-obsidian/65 backdrop-blur-sm"
           onClick={onClose}
         >
           <motion.div
             key="bulk-modal-panel"
-            initial={{ opacity: 0, scale: 0.96, y: 12 }}
+            initial={{ opacity: 0, scale: 0.96, y: 24 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.97, y: 8 }}
+            exit={{ opacity: 0, scale: 0.97, y: 18 }}
             transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
             role="dialog"
             aria-modal="true"
             aria-labelledby="modal-product-title"
-            className="relative w-full max-w-4xl bg-white rounded-[28px] shadow-2xl overflow-hidden grid grid-cols-1 md:grid-cols-12 max-h-[92vh] overflow-y-auto"
+            className="relative w-full max-w-4xl bg-white rounded-t-[26px] sm:rounded-[28px] shadow-2xl overflow-hidden grid grid-cols-1 md:grid-cols-12 max-h-[92dvh] overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
           >
             <button
@@ -84,7 +84,7 @@ export default function BulkEstimatorModal({
             </button>
 
             {/* Left Image / Live Logo Mockup Switcher & Specs */}
-            <div className="md:col-span-5 bg-brand-mist p-6 flex flex-col justify-between">
+            <div className="md:col-span-5 bg-brand-mist p-5 sm:p-6 flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between gap-2 mb-4">
                   <span className="inline-block px-3 py-1 rounded-full bg-brand-obsidian text-brand-lime text-[10px] font-bold uppercase tracking-wider">
@@ -165,11 +165,11 @@ export default function BulkEstimatorModal({
             </div>
 
             {/* Right Interactive MOQ / Max Tier Calculator */}
-            <div className="md:col-span-7 p-6 md:p-8 flex flex-col justify-between">
+            <div className="md:col-span-7 p-5 sm:p-6 md:p-8 flex flex-col justify-between">
               <div>
                 <h3
                   id="modal-product-title"
-                  className="text-2xl font-bold text-brand-obsidian tracking-tight pr-8"
+                  className="text-xl sm:text-2xl font-bold text-brand-obsidian tracking-tight pr-8"
                 >
                   {product.name}
                 </h3>
@@ -178,7 +178,7 @@ export default function BulkEstimatorModal({
                 </p>
 
                 {/* Tier Cards */}
-                <div className="mt-6 grid grid-cols-3 gap-2.5">
+                <div className="mt-5 sm:mt-6 grid grid-cols-3 gap-2 sm:gap-2.5">
                   {product.pricingTiers.map((tier) => {
                     const isSelected = activeTier.label === tier.label;
                     return (
@@ -186,19 +186,19 @@ export default function BulkEstimatorModal({
                         key={tier.label}
                         type="button"
                         onClick={() => setQuantity(tier.minQty)}
-                        className={`rounded-2xl p-3 text-left border transition-all ${
+                        className={`rounded-2xl p-2.5 sm:p-3 text-left border transition-all ${
                           isSelected
                             ? "bg-brand-lime border-brand-obsidian/20 shadow-sm"
                             : "bg-slate-50 border-slate-200/80 hover:border-slate-300"
                         }`}
                       >
-                        <p className="text-[10px] font-bold uppercase tracking-wider text-brand-obsidian/70">
+                        <p className="text-[9.5px] sm:text-[10px] font-bold uppercase tracking-wider text-brand-obsidian/70 truncate">
                           {tier.label}
                         </p>
-                        <p className="text-lg font-bold text-brand-obsidian mt-0.5">
+                        <p className="text-base sm:text-lg font-bold text-brand-obsidian mt-0.5 whitespace-nowrap">
                           ${tier.unitPrice.toFixed(2)}
                         </p>
-                        <p className="text-[10px] text-brand-obsidian/70 mt-0.5">
+                        <p className="text-[10px] text-brand-obsidian/70 mt-0.5 whitespace-nowrap">
                           {tier.minQty.toLocaleString()}+ pcs
                         </p>
                       </button>
@@ -207,13 +207,13 @@ export default function BulkEstimatorModal({
                 </div>
 
                 {/* Interactive Quantity Control */}
-                <div className="mt-6 p-4 rounded-2xl bg-[#F8FAFC] border border-slate-200/80">
-                  <div className="flex items-center justify-between gap-4 mb-3">
+                <div className="mt-5 sm:mt-6 p-4 rounded-2xl bg-[#F8FAFC] border border-slate-200/80">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4 mb-3">
                     <label
                       htmlFor="qty-input"
-                      className="text-xs font-bold uppercase tracking-wider text-slate-500"
+                      className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-slate-500"
                     >
-                      Order Quantity (Min {product.moq.toLocaleString()} – Max{" "}
+                      Quantity ({product.moq.toLocaleString()} –{" "}
                       {product.maxQty.toLocaleString()})
                     </label>
                     <input
@@ -230,7 +230,7 @@ export default function BulkEstimatorModal({
                           );
                         }
                       }}
-                      className="w-28 px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-sm font-bold text-right text-brand-obsidian focus:outline-none focus:ring-2 focus:ring-brand-sky"
+                      className="w-full sm:w-28 px-3 py-2 sm:py-1.5 rounded-xl border border-slate-300 bg-white text-base sm:text-sm font-bold text-left sm:text-right text-brand-obsidian focus:outline-none focus:ring-2 focus:ring-brand-sky"
                     />
                   </div>
 

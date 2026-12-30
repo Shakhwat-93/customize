@@ -4,9 +4,9 @@ import { PRODUCTS } from "@/data/products";
 
 export default function Footer() {
   return (
-    <footer className="w-full bg-white pt-14 pb-10 px-6 border-t border-slate-100">
+    <footer className="w-full bg-white pt-12 sm:pt-14 pb-8 sm:pb-10 px-4 sm:px-6 border-t border-slate-100">
       <div className="max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-slate-100">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 sm:gap-10 pb-10 sm:pb-12 border-b border-slate-100">
           <div className="md:col-span-5">
             <Link href="/" className="inline-flex items-center gap-2.5 group">
               <div className="w-9 h-9 rounded-xl bg-brand-obsidian flex items-center justify-center transition-transform group-hover:scale-105">

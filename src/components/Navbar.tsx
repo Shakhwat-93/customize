@@ -46,7 +46,7 @@ export default function Navbar({ onOpenQuote }: NavbarProps) {
   return (
     <>
       {/* In-Hero Transparent Header */}
-      <header className="relative z-30 w-full px-6 md:px-12 pt-6 pb-4">
+      <header className="relative z-30 w-full px-4 sm:px-6 md:px-12 pt-4 sm:pt-6 pb-3 sm:pb-4">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
           {/* Brand Logo */}
           <a href="#home" className="flex items-center gap-2.5 group">
@@ -135,8 +135,8 @@ export default function Navbar({ onOpenQuote }: NavbarProps) {
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
             className="fixed top-3 inset-x-0 z-40 px-4 pointer-events-none"
           >
-            <div className="max-w-5xl mx-auto rounded-full bg-white/92 backdrop-blur-xl border border-slate-200/80 shadow-[0_14px_40px_-12px_rgba(15,17,20,0.18)] px-4 sm:px-6 h-14 flex items-center justify-between pointer-events-auto">
-              <a href="#home" className="flex items-center gap-2 group">
+            <div className="max-w-5xl mx-auto rounded-full bg-white/92 backdrop-blur-xl border border-slate-200/80 shadow-[0_14px_40px_-12px_rgba(15,17,20,0.18)] px-3 sm:px-6 h-13 sm:h-14 py-2 flex items-center justify-between gap-2 pointer-events-auto">
+              <a href="#home" className="flex items-center gap-2 group shrink-0">
                 <div className="w-8 h-8 rounded-xl bg-brand-obsidian flex items-center justify-center transition-transform group-hover:scale-105">
                   <svg
                     width="16"
@@ -183,18 +183,18 @@ export default function Navbar({ onOpenQuote }: NavbarProps) {
                 ))}
               </nav>
 
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
                 <button
                   type="button"
                   onClick={() => onOpenQuote()}
-                  className="px-4 py-2 rounded-full bg-brand-lime hover:bg-brand-lime-hover text-brand-obsidian text-[11px] font-bold tracking-[0.07em] uppercase transition-all shadow-sm active:scale-[0.98]"
+                  className="px-3.5 sm:px-4 py-2 rounded-full bg-brand-lime hover:bg-brand-lime-hover text-brand-obsidian text-[10.5px] sm:text-[11px] font-bold tracking-[0.06em] uppercase transition-all shadow-sm active:scale-[0.98] whitespace-nowrap"
                 >
                   Get a Quote
                 </button>
                 <button
                   type="button"
                   onClick={() => setMobileOpen(true)}
-                  className="md:hidden p-2 rounded-full bg-brand-mist text-brand-obsidian hover:bg-slate-200 transition-colors"
+                  className="md:hidden w-9 h-9 rounded-full bg-brand-mist text-brand-obsidian hover:bg-slate-200 flex items-center justify-center transition-colors"
                   aria-label="Open navigation menu"
                 >
                   <Menu className="w-4 h-4" />
@@ -261,15 +261,15 @@ export default function Navbar({ onOpenQuote }: NavbarProps) {
                     Custom Lineup
                   </p>
                   <div className="grid grid-cols-1 gap-1">
-                    {PRODUCTS.slice(0, 6).map((product) => (
+                    {PRODUCTS.map((product) => (
                       <Link
                         key={product.id}
                         href={`/products/${product.slug}`}
                         onClick={() => setMobileOpen(false)}
-                        className="px-3 py-2 rounded-xl text-xs font-medium text-white/75 hover:bg-white/10 hover:text-white flex items-center justify-between transition-colors"
+                        className="px-3 py-2.5 rounded-xl text-xs font-medium text-white/80 hover:bg-white/10 hover:text-white flex items-center justify-between transition-colors"
                       >
                         <span>{product.name}</span>
-                        <ArrowUpRight className="w-3.5 h-3.5 text-brand-lime/80" />
+                        <ArrowUpRight className="w-3.5 h-3.5 text-brand-lime/80 shrink-0" />
                       </Link>
                     ))}
                   </div>

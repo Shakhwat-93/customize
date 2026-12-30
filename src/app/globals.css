@@ -9,11 +9,21 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
+  html,
   body {
     background-color: #ffffff;
     color: #0f1114;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
+}
+
+/* Hide scrollbars for horizontal mobile pill strips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 /* Smooth curved 3D perspective carousel helper */

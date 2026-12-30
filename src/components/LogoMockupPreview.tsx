@@ -173,7 +173,7 @@ export default function LogoMockupPreview({
         ref={stageRef}
         className={`relative w-full ${
           compact ? "aspect-square" : "aspect-[4/3.8]"
-        } rounded-2xl overflow-hidden bg-brand-mist border border-slate-200/80 select-none touch-none shadow-inner`}
+        } rounded-2xl overflow-hidden bg-brand-mist border border-slate-200/80 select-none shadow-inner`}
       >
         <Image
           src={productImage}
@@ -212,7 +212,7 @@ export default function LogoMockupPreview({
               transform: `translate(-50%, -50%) rotate(${rotation}deg)`,
               opacity: opacity / 100,
             }}
-            className={`absolute cursor-grab active:cursor-grabbing group/logo transition-shadow rounded-lg ${
+            className={`absolute touch-none cursor-grab active:cursor-grabbing group/logo transition-shadow rounded-lg ${
               isDragging
                 ? "ring-2 ring-brand-lime shadow-xl"
                 : "hover:ring-2 hover:ring-brand-sky/75"
